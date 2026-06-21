@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Survey Admin Console</title>
+  <link href="admin.css?v=1.0.0" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ===================== LOGIN ===================== -->
+  <div id="login-view" class="login-wrap hidden">
+    <form id="login-form" class="login-card" autocomplete="on">
+      <div class="login-brand">
+        <span class="brand-mark">S</span>
+        <div>
+          <h1>Survey Console</h1>
+          <p>Sign in to manage surveys &amp; master data</p>
+        </div>
+      </div>
+      <label class="field">
+        <span>Username</span>
+        <input id="login-username" type="text" autocomplete="username" required placeholder="admin">
+      </label>
+      <label class="field">
+        <span>Password</span>
+        <input id="login-password" type="password" autocomplete="current-password" required placeholder="••••••••">
+      </label>
+      <div id="login-error" class="login-error hidden"></div>
+      <button id="login-btn" type="submit" class="btn btn-primary btn-block">Sign in</button>
+      <p class="login-hint">Default: <code>admin</code> / <code>admin123</code> — change it in Settings after first login.</p>
+    </form>
+  </div>
+
+  <!-- ===================== APP SHELL ===================== -->
+  <div id="app-view" class="shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-mark">S</span>
+        <span class="brand-name">Survey Console</span>
+      </div>
+      <nav class="side-nav">
+        <button class="nav-item active" data-route="dashboard">
+          <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-route="submissions">
+          <svg viewBox="0 0 24 24"><path d="M3 5h18v2H3V5zm0 6h18v2H3v-2zm0 6h18v2H3v-2z"/></svg>
+          <span>Submissions</span>
+        </button>
+        <button class="nav-item" data-route="master">
+          <svg viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          <span>Master Data</span>
+        </button>
+        <button class="nav-item" data-route="settings">
+          <svg viewBox="0 0 24 24"><path d="M19.14 12.94a7.5 7.5 0 0 0 .05-1.88l2.03-1.58-2-3.46-2.39.96a7.3 7.3 0 0 0-1.62-.94l-.36-2.54h-4l-.36 2.54c-.57.23-1.12.55-1.62.94l-2.39-.96-2 3.46 2.03 1.58a7.5 7.5 0 0 0 0 1.88L2.49 14.5l2 3.46 2.39-.96c.5.39 1.05.71 1.62.94l.36 2.54h4l.36-2.54c.57-.23 1.12-.55 1.62-.94l2.39.96 2-3.46-2.09-1.56zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+      <div class="side-foot">v1.0 · Survey Admin</div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button id="sidebar-toggle" class="icon-btn" title="Toggle menu">
+          <svg viewBox="0 0 24 24"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>
+        </button>
+        <h2 id="page-title">Dashboard</h2>
+        <div class="topbar-right">
+          <button id="global-refresh" class="icon-btn" title="Refresh">
+            <svg viewBox="0 0 24 24"><path d="M17.65 6.35A8 8 0 1 0 19.73 14h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+          </button>
+          <div class="user-menu">
+            <button id="user-btn" class="user-btn">
+              <span id="user-avatar" class="avatar">A</span>
+              <span id="user-name" class="user-name">Admin</span>
+              <svg viewBox="0 0 24 24" class="caret"><path d="M7 10l5 5 5-5z"/></svg>
+            </button>
+            <div id="user-dropdown" class="dropdown hidden">
+              <div class="dropdown-head">
+                <strong id="dd-name">Administrator</strong>
+                <small id="dd-role">Admin</small>
+              </div>
+              <button data-route="settings" class="dropdown-item">Account settings</button>
+              <button id="logout-btn" class="dropdown-item danger">Sign out</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+
+        <!-- ===== DASHBOARD ===== -->
+        <section id="route-dashboard" class="route">
+          <div class="stat-grid" id="stat-grid"></div>
+          <div class="card-row">
+            <div class="card chart-card">
+              <div class="card-head">
+                <h3>Submissions — last 14 days</h3>
+                <span class="muted">Household vs Village</span>
+              </div>
+              <div id="chart-timeseries" class="chart"></div>
+              <div class="legend">
+                <span><i class="dot dot-hh"></i> Household</span>
+                <span><i class="dot dot-vv"></i> Village</span>
+              </div>
+            </div>
+            <div class="card chart-card">
+              <div class="card-head">
+                <h3>Top districts</h3>
+                <span class="muted">Household surveys</span>
+              </div>
+              <div id="chart-district" class="bars"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== SUBMISSIONS ===== -->
+        <section id="route-submissions" class="route hidden">
+          <div class="toolbar card">
+            <div class="seg" id="type-seg">
+              <button class="seg-btn active" data-type="household">Household</button>
+              <button class="seg-btn" data-type="village">Village</button>
+            </div>
+            <div class="search-box">
+              <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
+              <input id="sub-search" type="search" placeholder="Search name, village, district, contact…">
+            </div>
+            <select id="page-size" class="select" title="Rows per page">
+              <option value="10">10 / page</option>
+              <option value="25" selected>25 / page</option>
+              <option value="50">50 / page</option>
+              <option value="100">100 / page</option>
+            </select>
+            <button id="export-csv" class="btn">Export CSV</button>
+          </div>
+
+          <div class="card table-card">
+            <div id="sub-table-wrap" class="table-scroll">
+              <table id="sub-table" class="data-table">
+                <thead></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <div class="table-foot">
+              <span id="sub-summary" class="muted">—</span>
+              <div class="pager">
+                <button id="prev" class="btn btn-sm">Prev</button>
+                <span id="page-info" class="page-info">Page 1</span>
+                <button id="next" class="btn btn-sm">Next</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== MASTER DATA ===== -->
+        <section id="route-master" class="route hidden">
+          <div class="card master-editor">
+            <div class="card-head"><h3>Add / update a master list</h3></div>
+            <div class="master-form">
+              <div class="master-form-left">
+                <label class="field">
+                  <span>Suggested key</span>
+                  <select id="master-suggest" class="select">
+                    <option value="">— choose a suggestion —</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Master key</span>
+                  <input id="master-key" placeholder="e.g. category, state, house-type">
+                </label>
+                <label class="field">
+                  <span>Values (JSON array)</span>
+                  <textarea id="master-values" placeholder='["Value 1","Value 2"]'></textarea>
+                </label>
+                <div class="row-actions">
+                  <button id="save-master" class="btn btn-primary">Save list</button>
+                  <button id="reload-master" class="btn">Reload</button>
+                </div>
+              </div>
+              <div class="master-help">
+                <strong>How it works</strong>
+                <ul>
+                  <li>Pick a suggested key, or type your own.</li>
+                  <li>Enter values as a JSON array — <code>["A","B"]</code>.</li>
+                  <li>Saving an existing key overwrites its values.</li>
+                  <li>These feed the dropdowns in the survey forms.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div id="master-list" class="master-list"></div>
+        </section>
+
+        <!-- ===== SETTINGS ===== -->
+        <section id="route-settings" class="route hidden">
+          <div class="card settings-card">
+            <div class="card-head"><h3>Account</h3></div>
+            <dl class="info-list">
+              <div><dt>Username</dt><dd id="set-username">—</dd></div>
+              <div><dt>Display name</dt><dd id="set-display">—</dd></div>
+              <div><dt>Role</dt><dd id="set-role">—</dd></div>
+              <div><dt>Last login</dt><dd id="set-last">—</dd></div>
+            </dl>
+          </div>
+          <div class="card settings-card">
+            <div class="card-head"><h3>Change password</h3></div>
+            <form id="pw-form" class="pw-form">
+              <label class="field"><span>Current password</span><input id="pw-current" type="password" autocomplete="current-password" required></label>
+              <label class="field"><span>New password</span><input id="pw-new" type="password" autocomplete="new-password" minlength="6" required></label>
+              <label class="field"><span>Confirm new password</span><input id="pw-confirm" type="password" autocomplete="new-password" minlength="6" required></label>
+              <button class="btn btn-primary" type="submit">Update password</button>
+            </form>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ===================== DETAIL DRAWER ===================== -->
+  <div id="drawer-overlay" class="overlay hidden"></div>
+  <aside id="drawer" class="drawer hidden">
+    <div class="drawer-head">
+      <h3 id="drawer-title">Submission detail</h3>
+      <button id="drawer-close" class="icon-btn"><svg viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+    </div>
+    <div id="drawer-body" class="drawer-body"></div>
+  </aside>
+
+  <!-- ===================== CONFIRM MODAL ===================== -->
+  <div id="confirm-overlay" class="overlay hidden">
+    <div class="modal">
+      <h3 id="confirm-title">Are you sure?</h3>
+      <p id="confirm-text" class="muted"></p>
+      <div class="modal-actions">
+        <button id="confirm-cancel" class="btn">Cancel</button>
+        <button id="confirm-ok" class="btn btn-danger">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TOASTS ===================== -->
+  <div id="toasts" class="toasts"></div>
+
+  <script src="admin.js?v=1.0.0"></script>
+</body>
+</html>

@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baseline Household Survey Form</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Serif:wght@700&display=swap" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="tricolor-bar"></div>
+  <div class="container-xl">
+    <div class="header-brand d-flex justify-content-center align-items-center gap-4 py-3">
+      <div class="logo-circle">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Emblem_of_India.svg/800px-Emblem_of_India.svg.png" alt="Emblem" onerror="this.parentNode.innerHTML='🏛️'">
+      </div>
+      <div class="text-center">
+        <div class="brand-hindi">उन्नत भारत अभियान</div>
+        <div class="brand-eng">UNNAT BHARAT ABHIYAN</div>
+        <div class="brand-tag">शिक्षित भारत – स्वस्थ भारत – स्वच्छ भारत – स्वावलंबी भारत – संपन्न भारत</div>
+      </div>
+      <div class="logo-circle">
+        <img src="https://upload.wikimedia.org/wikipedia/en/thumb/b/b4/Flag_of_India.svg/1280px-Flag_of_India.svg.png" alt="Flag" onerror="this.parentNode.innerHTML='🇮🇳'">
+      </div>
+    </div>
+    <div class="header-banner text-center py-2">
+      <h1 class="mb-0">Baseline Household Survey Form</h1>
+    </div>
+  </div>
+</header>
+
+<div class="container-xl py-4 px-3 px-md-4">
+
+  <div class="card border-0 shadow-sm mb-4 rounded-3">
+    <div class="card-body py-3">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <small class="fw-semibold text-secondary">Form Completion</small>
+        <small class="fw-bold text-primary" id="pct-label">0%</small>
+      </div>
+      <div class="progress" style="height:8px;">
+        <div class="progress-bar progress-gradient" id="progress-bar" role="progressbar" style="width:0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <form id="mainForm" novalidate>
+
+    <div class="card border-0 shadow-sm mb-4 rounded-3 overflow-hidden">
+      <div class="location-strip p-3">
+        <div class="row g-3">
+          <div class="col-6 col-md-4">
+            <label class="form-label fw-semibold">Village <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" id="village" name="village" placeholder="Village name" required>
+            <div class="invalid-feedback">Village name is required.</div>
+          </div>
+          <div class="col-6 col-md-4">
+            <label class="form-label fw-semibold">Gram Panchayat <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" id="gramPanchayat" name="gramPanchayat" placeholder="Gram Panchayat" required>
+            <div class="invalid-feedback">Gram Panchayat is required.</div>
+          </div>
+          <div class="col-6 col-md-4">
+            <label class="form-label fw-semibold">Ward No.</label>
+            <input type="text" class="form-control" name="wardNo" placeholder="Ward number">
+          </div>
+          <div class="col-6 col-md-4">
+            <label class="form-label fw-semibold">Block <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" id="block" name="block" placeholder="Block name" required>
+            <div class="invalid-feedback">Block is required.</div>
+          </div>
+          <div class="col-6 col-md-4">
+            <label class="form-label fw-semibold">District <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" id="district" name="district" placeholder="District" required>
+            <div class="invalid-feedback">District is required.</div>
+          </div>
+          <div class="col-6 col-md-4">
+            <label class="form-label fw-semibold">State <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" id="state" name="state" placeholder="State" required>
+            <div class="invalid-feedback">State is required.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4 rounded-3 overflow-hidden">
+      <div class="sec-head d-flex align-items-center gap-3 px-4 py-3">
+        <span class="sec-badge">1</span>
+        <span class="sec-title">Respondent's Profile</span>
+      </div>
+      <div class="card-body p-4">
+        <div class="row g-3">
+          <div class="col-md-8">
+            <label class="form-label fw-semibold">Full Name <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" id="respName" name="respName" placeholder="Full name" required>
+            <div class="invalid-feedback">Name is required.</div>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Age (Years) <span class="text-danger">*</span></label>
+            <input type="number" class="form-control" id="respAge" name="respAge" placeholder="Age" min="1" max="120" required>
+            <div class="invalid-feedback">Valid age (1–120) required.</div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Gender <span class="text-danger">*</span></label>
+            <div class="d-flex flex-wrap gap-2 mt-1" id="grp-respGender">
+              <div class="form-check form-check-inline pill-check">
+                <input class="form-check-input" type="radio" name="respGender" id="rg1" value="Male">
+                <label class="form-check-label" for="rg1">Male</label>
+              </div>
+              <div class="form-check form-check-inline pill-check">
+                <input class="form-check-input" type="radio" name="respGender" id="rg2" value="Female">
+                <label class="form-check-label" for="rg2">Female</label>
+              </div>
+              <div class="form-check form-check-inline pill-check">
+                <input class="form-check-input" type="radio" name="respGender" id="rg3" value="Others">
+                <label class="form-check-label" for="rg3">Others</label>
+              </div>
+            </div>
+            <div class="text-danger small mt-1 d-none" id="err-respGender">Please select gender.</div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Contact Number <span class="text-danger">*</span></label>
+            <input type="tel" class="form-control" id="contact" name="contact" placeholder="10-digit mobile number" maxlength="10" required>
+            <div class="invalid-feedback">Enter valid 10-digit mobile number.</div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Relationship with Head of Household <span class="text-danger">*</span></label>
+            <select class="form-select" id="relationship" name="relationship" required>
+              <option value="">-- Select --</option>
+              <option>Self (Head)</option>
+              <option>Spouse</option>
+              <option>Son / Daughter</option>
+              <option>Father / Mother</option>
+              <option>Brother / Sister</option>
+              <option>Grandparent</option>
+              <option>Other Relative</option>
+            </select>
+            <div class="invalid-feedback">Please select relationship.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4 rounded-3 overflow-hidden">
+      <div class="sec-head d-flex align-items-center gap-3 px-4 py-3">
+        <span class="sec-badge">2</span>
+        <span class="sec-title">General Household Information</span>
+      </div>
+      <div class="card-body p-4">
+        <div class="row g-3">
+          <div class="col-md-8">
+            <label class="form-label fw-semibold">Name of Head of Household <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" id="headName" name="headName" placeholder="Head's full name" required>
+            <div class="invalid-feedback">Head's name is required.</div>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">No. of Family Members <span class="text-danger">*</span></label>
+            <input type="number" class="form-control" id="familyCount" name="familyCount" placeholder="Count" min="1" max="30" required>
+            <div class="invalid-feedback">Enter valid count (1–30).</div>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Head's Gender <span class="text-danger">*</span></label>
+            <div class="d-flex gap-2 mt-1">
+              <div class="form-check pill-check"><input class="form-check-input" type="radio" name="headGender" id="hg1" value="Male"><label class="form-check-label" for="hg1">Male</label></div>
+              <div class="form-check pill-check"><input class="form-check-input" type="radio" name="headGender" id="hg2" value="Female"><label class="form-check-label" for="hg2">Female</label></div>
+            </div>
+            <div class="text-danger small mt-1 d-none" id="err-headGender">Please select gender.</div>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Category <span class="text-danger">*</span></label>
+            <div class="d-flex flex-wrap gap-2 mt-1">
+              <div class="form-check pill-check"><input class="form-check-input" type="radio" name="category" id="cat1" value="Gen"><label class="form-check-label" for="cat1">Gen</label></div>
+              <div class="form-check pill-check"><input class="form-check-input" type="radio" name="category" id="cat2" value="SC"><label class="form-check-label" for="cat2">SC</label></div>
+              <div class="form-check pill-check"><input class="form-check-input" type="radio" name="category" id="cat3" value="ST"><label class="form-check-label" for="cat3">ST</label></div>
+              <div class="form-check pill-check"><input class="form-check-input" type="radio" name="category" id="cat4" value="OBC"><label class="form-check-label" for="cat4">OBC</label></div>
+            </div>
+            <div class="text-danger small mt-1 d-none" id="err-category">Please select category.</div>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Poverty Status <span class="text-danger">*</span></label>
+            <div class="d-flex gap-2 mt-1">
+              <div class="form-check pill-check"><input class="form-check-input" type="radio" name="poverty" id="pov1" value="APL"><label class="form-check-label" for="pov1">APL</label></div>
+              <div class="form-check pill-check"><input class="form-check-input" type="radio" name="poverty" id="pov2" value="BPL"><label class="form-check-label" for="pov2">BPL</label></div>
+            </div>
+            <div class="text-danger small mt-1 d-none" id="err-poverty">Please select poverty status.</div>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Own House</label>
+            <div class="d-flex gap-2 mt-1">
+              <div class="form-check pill-check"><input class="form-check-input" type="radio" name="ownHouse" id="oh1" value="Yes"><label class="form-check-label" for="oh1">Yes</label></div>
+              <div class="form-check pill-check"><input class="form-check-input" type="radio" name="ownHouse" id="oh2" value="No"><label class="form-check-label" for="oh2">No</label></div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Type of House</label>
+            <select class="form-select" name="houseType">
+              <option value="">-- Select --</option>
+              <option>Kutcha</option>
+              <option>Semi Pucca</option>
+              <option>Pucca</option>
+              <option>Homeless</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Toilet Facility</label>
+            <select class="form-select" name="toilet">
+              <option value="">-- Select --</option>
+              <option>Private</option>
+              <option>Community</option>
+              <option>Open Defecation</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Drainage Linked to House</label>
+            <div class="d-flex flex-wrap gap-2 mt-1">
+              <div class="form-check pill-check"><input class="form-check-input" type="radio" name="drainage" id="dr1" value="Covered"><label class="form-check-label" for="dr1">Covered</label></div>
+              <div class="form-check pill-check"><input class="form-check-input" type="radio" name="drainage" id="dr2" value="Open"><label class="form-check-label" for="dr2">Open</label></div>
+              <div class="form-check pill-check"><input class="form-check-input" type="radio" name="drainage" id="dr3" value="None"><label class="form-check-label" for="dr3">None</label></div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Waste Collection System</label>
+            <div class="d-flex flex-wrap gap-2 mt-1">
+              <div class="form-check pill-check"><input class="form-check-input" type="radio" name="waste" id="wc1" value="Door Step"><label class="form-check-label" for="wc1">Door Step</label></div>
+              <div class="form-check pill-check"><input class="form-check-input" type="radio" name="waste" id="wc2" value="Common Point"><label class="form-check-label" for="wc2">Common Point</label></div>
+              <div class="form-check pill-check"><input class="form-check-input" type="radio" name="waste" id="wc3" value="No Collection"><label class="form-check-label" for="wc3">No Collection</label></div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Compost Pit</label>
+            <div class="d-flex flex-wrap gap-2 mt-1">
+              <div class="form-check pill-check"><input class="form-check-input" type="radio" name="compost" id="cpt1" value="Individual"><label class="form-check-label" for="cpt1">Individual</label></div>
+              <div class="form-check pill-check"><input class="form-check-input" type="radio" name="compost" id="cpt2" value="Group"><label class="form-check-label" for="cpt2">Group</label></div>
+              <div class="form-check pill-check"><input class="form-check-input" type="radio" name="compost" id="cpt3" value="None"><label class="form-check-label" for="cpt3">None</label></div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Biogas Plant</label>
+            <div class="d-flex flex-wrap gap-2 mt-1">
+              <div class="form-check pill-check"><input class="form-check-input" type="radio" name="biogas" id="bg1" value="Individual"><label class="form-check-label" for="bg1">Individual</label></div>
+              <div class="form-check pill-check"><input class="form-check-input" type="radio" name="biogas" id="bg2" value="Group"><label class="form-check-label" for="bg2">Group</label></div>
+              <div class="form-check pill-check"><input class="form-check-input" type="radio" name="biogas" id="bg3" value="Community"><label class="form-check-label" for="bg3">Community</label></div>
+              <div class="form-check pill-check"><input class="form-check-input" type="radio" name="biogas" id="bg4" value="None"><label class="form-check-label" for="bg4">None</label></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4 rounded-3 overflow-hidden">
+      <div class="sec-head d-flex align-items-center gap-3 px-4 py-3">
+        <span class="sec-badge">3</span>
+        <span class="sec-title">Family Member Information</span>
+      </div>
+      <div class="card-body p-4">
+        <div class="alert alert-saffron small mb-3">
+          <strong>Education:</strong> 01-Not Literate, 02-Literate, 03-Class 5, 04-Class 8, 05-Class 10, 06-Class 12, 07-ITI/Diploma, 08-Graduate, 09-PG/Professional &nbsp;|&nbsp;
+          <strong>School:</strong> 01-AWC, 02-School, 03-College, 04-Not Going, 05-NA &nbsp;|&nbsp;
+          <strong>Pension:</strong> 0-None, 1-Old Age, 2-Widow, 3-Disability, 4-Other &nbsp;|&nbsp;
+          <strong>Occupation:</strong> 01-Farming, 02-Sharecropping, 03-Animal Husb., 04-Poultry, 05-Fishing, 06-Skilled Wage, 07-Unskilled Wage, 08-Govt., 09-Private, 10-Weaving, 11-Artisan, 12-Trade
+        </div>
+        <div class="table-responsive">
+          <table class="table table-bordered table-sm table-hover align-middle" style="min-width:950px;">
+            <thead class="table-navy">
+              <tr>
+                <th>Sr.</th><th>Name</th><th>Age</th><th>Sex</th>
+                <th>Edu</th><th>School</th><th>Aadhaar</th>
+                <th>Bank A/C</th><th>Comp.</th><th>Pension</th>
+                <th>Health Issue</th><th>MNREGA</th><th>SHG</th><th>Occ.</th>
+              </tr>
+            </thead>
+            <tbody id="familyTbody"></tbody>
+          </table>
+        </div>
+        <button type="button" class="btn btn-sm btn-navy mt-2" id="btnAddMember">+ Add Member</button>
+      </div>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4 rounded-3 overflow-hidden">
+      <div class="sec-head d-flex align-items-center gap-3 px-4 py-3">
+        <span class="sec-badge">4</span>
+        <span class="sec-title">Migration Status in a Family</span>
+      </div>
+      <div class="card-body p-4">
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Does any member of the household migrate for work?</label>
+          <div class="d-flex gap-3 mt-1">
+            <div class="form-check pill-check"><input class="form-check-input" type="radio" name="migrates" id="migY" value="Yes"><label class="form-check-label" for="migY">Yes</label></div>
+            <div class="form-check pill-check"><input class="form-check-input" type="radio" name="migrates" id="migN" value="No"><label class="form-check-label" for="migN">No</label></div>
+          </div>
+        </div>
+        <div id="migDetails" class="d-none">
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label class="form-label fw-semibold">Members migrated (count)</label>
+              <input type="number" class="form-control" name="migCount" placeholder="Number" min="1">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-semibold">Duration (days / months)</label>
+              <input type="text" class="form-control" name="migDuration" placeholder="e.g. 3 months">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-semibold">Since how many years?</label>
+              <input type="number" class="form-control" name="migYears" placeholder="Years" min="1" max="100">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4 rounded-3 overflow-hidden">
+      <div class="sec-head d-flex align-items-center gap-3 px-4 py-3">
+        <span class="sec-badge">5</span>
+        <span class="sec-title">Information of Government Schemes</span>
+      </div>
+      <div class="card-body p-4">
+        <div class="table-responsive">
+          <table class="table table-bordered table-sm table-hover align-middle">
+            <thead class="table-navy">
+              <tr>
+                <th style="width:40px">S.No.</th>
+                <th>Scheme Name</th>
+                <th style="width:180px">Beneficiary Individuals (Count)</th>
+                <th style="width:160px">Beneficiary Household (Y/N)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>PM Jan Dhan Yojana</td><td><input type="number" class="form-control form-control-sm" name="s1i" min="0" placeholder="0"></td><td><select class="form-select form-select-sm" name="s1h"><option value="">-</option><option>Y</option><option>N</option></select></td></tr>
+              <tr><td>2</td><td>Sukanya Samridhi Yojana</td><td><input type="number" class="form-control form-control-sm" name="s2i" min="0" placeholder="0"></td><td><select class="form-select form-select-sm" name="s2h"><option value="">-</option><option>Y</option><option>N</option></select></td></tr>
+              <tr><td>3</td><td>Mudra Yojana</td><td><input type="number" class="form-control form-control-sm" name="s3i" min="0" placeholder="0"></td><td><select class="form-select form-select-sm" name="s3h"><option value="">-</option><option>Y</option><option>N</option></select></td></tr>
+              <tr><td>4</td><td>PM Jivan Jyoti Bima Yojana</td><td><input type="number" class="form-control form-control-sm" name="s4i" min="0" placeholder="0"></td><td><select class="form-select form-select-sm" name="s4h"><option value="">-</option><option>Y</option><option>N</option></select></td></tr>
+              <tr><td>5</td><td>PM Suraksha Bima Yojana</td><td><input type="number" class="form-control form-control-sm" name="s5i" min="0" placeholder="0"></td><td><select class="form-select form-select-sm" name="s5h"><option value="">-</option><option>Y</option><option>N</option></select></td></tr>
+              <tr><td>6</td><td>Atal Pension Yojana</td><td><input type="number" class="form-control form-control-sm" name="s6i" min="0" placeholder="0"></td><td><select class="form-select form-select-sm" name="s6h"><option value="">-</option><option>Y</option><option>N</option></select></td></tr>
+              <tr><td>7</td><td>Kaushal Vikas Yojana</td><td><input type="number" class="form-control form-control-sm" name="s7i" min="0" placeholder="0"></td><td><select class="form-select form-select-sm" name="s7h"><option value="">-</option><option>Y</option><option>N</option></select></td></tr>
+              <tr><td>8</td><td>Janani Suraksha Yojana</td><td><input type="number" class="form-control form-control-sm" name="s8i" min="0" placeholder="0"></td><td><select class="form-select form-select-sm" name="s8h"><option value="">-</option><option>Y</option><option>N</option></select></td></tr>
+              <tr><td>9</td><td>Fasal Bima Yojana</td><td><input type="number" class="form-control form-control-sm" name="s9i" min="0" placeholder="0"></td><td><select class="form-select form-select-sm" name="s9h"><option value="">-</option><option>Y</option><option>N</option></select></td></tr>
+              <tr><td>10</td><td>Kisan Credit Card</td><td><input type="number" class="form-control form-control-sm" name="s10i" min="0" placeholder="0"></td><td><select class="form-select form-select-sm" name="s10h"><option value="">-</option><option>Y</option><option>N</option></select></td></tr>
+              <tr><td>11</td><td>Krishi Sinchai Yojana</td><td><input type="number" class="form-control form-control-sm" name="s11i" min="0" placeholder="0"></td><td><select class="form-select form-select-sm" name="s11h"><option value="">-</option><option>Y</option><option>N</option></select></td></tr>
+              <tr><td>12</td><td>Swachh Bharat Mission Toilet</td><td><input type="number" class="form-control form-control-sm" name="s12i" min="0" placeholder="0"></td><td><select class="form-select form-select-sm" name="s12h"><option value="">-</option><option>Y</option><option>N</option></select></td></tr>
+              <tr><td>13</td><td>Soil Health Card</td><td><input type="number" class="form-control form-control-sm" name="s13i" min="0" placeholder="0"></td><td><select class="form-select form-select-sm" name="s13h"><option value="">-</option><option>Y</option><option>N</option></select></td></tr>
+              <tr><td>14</td><td>PM Ujjwala Yojana</td><td><input type="number" class="form-control form-control-sm" name="s14i" min="0" placeholder="0"></td><td><select class="form-select form-select-sm" name="s14h"><option value="">-</option><option>Y</option><option>N</option></select></td></tr>
+              <tr><td>15</td><td>PM Awas Yojana</td><td><input type="number" class="form-control form-control-sm" name="s15i" min="0" placeholder="0"></td><td><select class="form-select form-select-sm" name="s15h"><option value="">-</option><option>Y</option><option>N</option></select></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4 rounded-3 overflow-hidden">
+      <div class="sec-head d-flex align-items-center gap-3 px-4 py-3">
+        <span class="sec-badge">6</span>
+        <span class="sec-title">Source of Water (Distance from source in km)</span>
+      </div>
+      <div class="card-body p-4">
+        <div class="table-responsive">
+          <table class="table table-bordered table-sm align-middle">
+            <thead class="table-navy">
+              <tr><th>Source</th><th>Availability</th><th>Distance (km)</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-semibold">Piped Water at Home</td>
+                <td>
+                  <div class="d-flex gap-2">
+                    <div class="form-check pill-check"><input class="form-check-input" type="radio" name="pipedWater" id="pw1" value="Yes"><label class="form-check-label" for="pw1">Yes</label></div>
+                    <div class="form-check pill-check"><input class="form-check-input" type="radio" name="pipedWater" id="pw2" value="No"><label class="form-check-label" for="pw2">No</label></div>
+                  </div>
+                </td>
+                <td><input type="number" class="form-control form-control-sm" name="pipedWaterDist" placeholder="km" min="0" step="0.1" style="max-width:100px"></td>
+              </tr>
+              <tr>
+                <td class="fw-semibold">Community Water Tap</td>
+                <td>
+                  <div class="d-flex gap-2">
+                    <div class="form-check pill-check"><input class="form-check-input" type="radio" name="communityTap" id="ct1" value="Yes"><label class="form-check-label" for="ct1">Yes</label></div>
+                    <div class="form-check pill-check"><input class="form-check-input" type="radio" name="communityTap" id="ct2" value="No"><label class="form-check-label" for="ct2">No</label></div>
+                  </div>
+                </td>
+                <td><input type="number" class="form-control form-control-sm" name="communityTapDist" placeholder="km" min="0" step="0.1" style="max-width:100px"></td>
+              </tr>
+              <tr>
+                <td class="fw-semibold">Hand Pump</td>
+                <td>
+                  <div class="d-flex gap-2 flex-wrap">
+                    <div class="form-check pill-check"><input class="form-check-input" type="radio" name="handPump" id="hp1" value="Public"><label class="form-check-label" for="hp1">Public</label></div>
+                    <div class="form-check pill-check"><input class="form-check-input" type="radio" name="handPump" id="hp2" value="Private"><label class="form-check-label" for="hp2">Private</label></div>
+                    <div class="form-check pill-check"><input class="form-check-input" type="radio" name="handPump" id="hp3" value="No"><label class="form-check-label" for="hp3">No</label></div>
+                  </div>
+                </td>
+                <td><input type="number" class="form-control form-control-sm" name="handPumpDist" placeholder="km" min="0" step="0.1" style="max-width:100px"></td>
+              </tr>
+              <tr>
+                <td class="fw-semibold">Open Well</td>
+                <td>
+                  <div class="d-flex gap-2 flex-wrap">
+                    <div class="form-check pill-check"><input class="form-check-input" type="radio" name="openWell" id="ow1" value="Public"><label class="form-check-label" for="ow1">Public</label></div>
+                    <div class="form-check pill-check"><input class="form-check-input" type="radio" name="openWell" id="ow2" value="Private"><label class="form-check-label" for="ow2">Private</label></div>
+                    <div class="form-check pill-check"><input class="form-check-input" type="radio" name="openWell" id="ow3" value="No"><label class="form-check-label" for="ow3">No</label></div>
+                  </div>
+                </td>
+                <td><input type="number" class="form-control form-control-sm" name="openWellDist" placeholder="km" min="0" step="0.1" style="max-width:100px"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="row g-3 mt-1">
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Mode of Water Storage</label>
+            <div class="d-flex gap-2">
+              <div class="form-check pill-check"><input class="form-check-input" type="radio" name="waterStorage" id="ws1" value="Community"><label class="form-check-label" for="ws1">Community</label></div>
+              <div class="form-check pill-check"><input class="form-check-input" type="radio" name="waterStorage" id="ws2" value="Individual"><label class="form-check-label" for="ws2">Individual</label></div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Any Other Source</label>
+            <input type="text" class="form-control" name="waterOther" placeholder="Mention if any">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4 rounded-3 overflow-hidden">
+      <div class="sec-head d-flex align-items-center gap-3 px-4 py-3">
+        <span class="sec-badge">7</span>
+        <span class="sec-title">Source of Energy and Power</span>
+      </div>
+      <div class="card-body p-4">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Electricity Connection</label>
+            <div class="d-flex gap-2 mt-1">
+              <div class="form-check pill-check"><input class="form-check-input" type="radio" name="electricity" id="el1" value="Yes"><label class="form-check-label" for="el1">Yes</label></div>
+              <div class="form-check pill-check"><input class="form-check-input" type="radio" name="electricity" id="el2" value="No"><label class="form-check-label" for="el2">No</label></div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Availability (hrs/day)</label>
+            <input type="number" class="form-control" name="elecHours" placeholder="Hours" min="0" max="24">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Lighting Source</label>
+            <div class="d-flex flex-wrap gap-2 mt-1">
+              <div class="form-check pill-check"><input class="form-check-input" type="radio" name="lighting" id="li1" value="Electricity"><label class="form-check-label" for="li1">Electricity</label></div>
+              <div class="form-check pill-check"><input class="form-check-input" type="radio" name="lighting" id="li2" value="Kerosene"><label class="form-check-label" for="li2">Kerosene</label></div>
+              <div class="form-check pill-check"><input class="form-check-input" type="radio" name="lighting" id="li3" value="Solar"><label class="form-check-label" for="li3">Solar</label></div>
+            </div>
+          </div>
+          <div class="col-md-8">
+            <label class="form-label fw-semibold">Cooking Fuel</label>
+            <div class="d-flex flex-wrap gap-2 mt-1">
+              <div class="form-check pill-check"><input class="form-check-input" type="checkbox" name="cooking" id="ck1" value="LPG"><label class="form-check-label" for="ck1">LPG</label></div>
+              <div class="form-check pill-check"><input class="form-check-input" type="checkbox" name="cooking" id="ck2" value="Biogas"><label class="form-check-label" for="ck2">Biogas</label></div>
+              <div class="form-check pill-check"><input class="form-check-input" type="checkbox" name="cooking" id="ck3" value="Kerosene"><label class="form-check-label" for="ck3">Kerosene</label></div>
+              <div class="form-check pill-check"><input class="form-check-input" type="checkbox" name="cooking" id="ck4" value="Wood"><label class="form-check-label" for="ck4">Wood</label></div>
+              <div class="form-check pill-check"><input class="form-check-input" type="checkbox" name="cooking" id="ck5" value="Cow Dung"><label class="form-check-label" for="ck5">Cow Dung</label></div>
+              <div class="form-check pill-check"><input class="form-check-input" type="checkbox" name="cooking" id="ck6" value="Agro-Residues"><label class="form-check-label" for="ck6">Agro-Residues</label></div>
+              <div class="form-check pill-check"><input class="form-check-input" type="checkbox" name="cooking" id="ck7" value="Electricity"><label class="form-check-label" for="ck7">Electricity</label></div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">If Chullah, Type</label>
+            <div class="d-flex gap-2 mt-1">
+              <div class="form-check pill-check"><input class="form-check-input" type="radio" name="chullah" id="ch1" value="Normal"><label class="form-check-label" for="ch1">Normal</label></div>
+              <div class="form-check pill-check"><input class="form-check-input" type="radio" name="chullah" id="ch2" value="Smokeless"><label class="form-check-label" for="ch2">Smokeless</label></div>
+            </div>
+          </div>
+          <div class="col-12">
+            <label class="form-label fw-semibold">Household Appliances</label>
+            <div class="table-responsive">
+              <table class="table table-bordered table-sm align-middle" style="max-width:560px;">
+                <thead class="table-navy">
+                  <tr><th>S.No.</th><th>Appliance Name</th><th>Nos.</th><th>Duration/day (hrs)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>1</td><td><input type="text" class="form-control form-control-sm" name="ap1n" placeholder="e.g. Fan"></td><td><input type="number" class="form-control form-control-sm" name="ap1c" min="0"></td><td><input type="number" class="form-control form-control-sm" name="ap1h" min="0" max="24"></td></tr>
+                  <tr><td>2</td><td><input type="text" class="form-control form-control-sm" name="ap2n" placeholder="e.g. TV"></td><td><input type="number" class="form-control form-control-sm" name="ap2c" min="0"></td><td><input type="number" class="form-control form-control-sm" name="ap2h" min="0" max="24"></td></tr>
+                  <tr><td>3</td><td><input type="text" class="form-control form-control-sm" name="ap3n" placeholder="e.g. Pump"></td><td><input type="number" class="form-control form-control-sm" name="ap3c" min="0"></td><td><input type="number" class="form-control form-control-sm" name="ap3h" min="0" max="24"></td></tr>
+                  <tr><td>4</td><td><input type="text" class="form-control form-control-sm" name="ap4n"></td><td><input type="number" class="form-control form-control-sm" name="ap4c" min="0"></td><td><input type="number" class="form-control form-control-sm" name="ap4h" min="0" max="24"></td></tr>
+                  <tr><td>5</td><td><input type="text" class="form-control form-control-sm" name="ap5n"></td><td><input type="number" class="form-control form-control-sm" name="ap5c" min="0"></td><td><input type="number" class="form-control form-control-sm" name="ap5h" min="0" max="24"></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4 rounded-3 overflow-hidden">
+      <div class="sec-head d-flex align-items-center gap-3 px-4 py-3">
+        <span class="sec-badge">8</span>
+        <span class="sec-title">Landholding Information (in Acres)</span>
+      </div>
+      <div class="card-body p-4">
+        <div class="row g-3">
+          <div class="col-6 col-md-4">
+            <label class="form-label fw-semibold">1. Total Land</label>
+            <input type="number" class="form-control" id="totalLand" name="totalLand" placeholder="Acres" min="0" step="0.01">
+          </div>
+          <div class="col-6 col-md-4">
+            <label class="form-label fw-semibold">2. Cultivable Area</label>
+            <input type="number" class="form-control" id="cultivableLand" name="cultivableLand" placeholder="Acres" min="0" step="0.01">
+          </div>
+          <div class="col-6 col-md-4">
+            <label class="form-label fw-semibold">3. Irrigated Area</label>
+            <input type="number" class="form-control" name="irrigatedLand" placeholder="Acres" min="0" step="0.01">
+          </div>
+          <div class="col-6 col-md-4">
+            <label class="form-label fw-semibold">4. Un-irrigated Area</label>
+            <input type="number" class="form-control" name="unirrigatedLand" placeholder="Acres" min="0" step="0.01">
+          </div>
+          <div class="col-6 col-md-4">
+            <label class="form-label fw-semibold">5. Barren / Wasteland</label>
+            <input type="number" class="form-control" id="barrenLand" name="barrenLand" placeholder="Acres" min="0" step="0.01">
+          </div>
+          <div class="col-6 col-md-4">
+            <label class="form-label fw-semibold">6. Uncultivable Area</label>
+            <input type="number" class="form-control" id="uncultivableLand" name="uncultivableLand" placeholder="Acres" min="0" step="0.01">
+          </div>
+        </div>
+        <div class="text-danger small mt-2 d-none" id="err-land">Sum of sub-areas exceeds total land area.</div>
+      </div>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4 rounded-3 overflow-hidden">
+      <div class="sec-head d-flex align-items-center gap-3 px-4 py-3">
+        <span class="sec-badge">9</span>
+        <span class="sec-title">Agricultural Inputs</span>
+      </div>
+      <div class="card-body p-4">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Chemical Fertilisers</label>
+              <div class="d-flex gap-2 mt-1">
+                <div class="form-check pill-check"><input class="form-check-input" type="radio" name="chemFert" id="cfY" value="Yes"><label class="form-check-label" for="cfY">Yes</label></div>
+                <div class="form-check pill-check"><input class="form-check-input" type="radio" name="chemFert" id="cfN" value="No"><label class="form-check-label" for="cfN">No</label></div>
+              </div>
+            </div>
+            <div id="fertQtyWrap" class="mb-3 d-none">
+              <label class="form-label fw-semibold">Fertilizer Use (Kg/Acre)</label>
+              <input type="number" class="form-control" name="fertQty" placeholder="Kg per acre" min="0">
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Chemical Insecticides</label>
+              <div class="d-flex gap-2 mt-1">
+                <div class="form-check pill-check"><input class="form-check-input" type="radio" name="chemInsect" id="ciY" value="Yes"><label class="form-check-label" for="ciY">Yes</label></div>
+                <div class="form-check pill-check"><input class="form-check-input" type="radio" name="chemInsect" id="ciN" value="No"><label class="form-check-label" for="ciN">No</label></div>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Chemical Weedicide</label>
+              <div class="d-flex gap-2 mt-1">
+                <div class="form-check pill-check"><input class="form-check-input" type="radio" name="chemWeed" id="cwY" value="Yes"><label class="form-check-label" for="cwY">Yes</label></div>
+                <div class="form-check pill-check"><input class="form-check-input" type="radio" name="chemWeed" id="cwN" value="No"><label class="form-check-label" for="cwN">No</label></div>
+              </div>
+            </div>
+            <div>
+              <label class="form-label fw-semibold">Organic Manures</label>
+              <div class="d-flex gap-2 mt-1">
+                <div class="form-check pill-check"><input class="form-check-input" type="radio" name="orgManure" id="omY" value="Yes"><label class="form-check-label" for="omY">Yes</label></div>
+                <div class="form-check pill-check"><input class="form-check-input" type="radio" name="orgManure" id="omN" value="No"><label class="form-check-label" for="omN">No</label></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Irrigation Source</label>
+              <div class="d-flex flex-wrap gap-2 mt-1">
+                <div class="form-check pill-check"><input class="form-check-input" type="checkbox" name="irrigSrc" id="is1" value="Canal"><label class="form-check-label" for="is1">Canal</label></div>
+                <div class="form-check pill-check"><input class="form-check-input" type="checkbox" name="irrigSrc" id="is2" value="Tank"><label class="form-check-label" for="is2">Tank</label></div>
+                <div class="form-check pill-check"><input class="form-check-input" type="checkbox" name="irrigSrc" id="is3" value="Borewell"><label class="form-check-label" for="is3">Borewell</label></div>
+                <div class="form-check pill-check"><input class="form-check-input" type="checkbox" name="irrigSrc" id="is4" value="River"><label class="form-check-label" for="is4">River</label></div>
+                <div class="form-check pill-check"><input class="form-check-input" type="checkbox" name="irrigSrc" id="is5" value="None"><label class="form-check-label" for="is5">None</label></div>
+              </div>
+            </div>
+            <div>
+              <label class="form-label fw-semibold">Irrigation System</label>
+              <div class="d-flex flex-wrap gap-2 mt-1">
+                <div class="form-check pill-check"><input class="form-check-input" type="radio" name="irrigSys" id="ig1" value="Drip"><label class="form-check-label" for="ig1">Drip</label></div>
+                <div class="form-check pill-check"><input class="form-check-input" type="radio" name="irrigSys" id="ig2" value="Sprinkler"><label class="form-check-label" for="ig2">Sprinkler</label></div>
+                <div class="form-check pill-check"><input class="form-check-input" type="radio" name="irrigSys" id="ig3" value="Flooding"><label class="form-check-label" for="ig3">Flooding</label></div>
+                <div class="form-check pill-check"><input class="form-check-input" type="radio" name="irrigSys" id="ig4" value="None"><label class="form-check-label" for="ig4">None</label></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4 rounded-3 overflow-hidden">
+      <div class="sec-head d-flex align-items-center gap-3 px-4 py-3">
+        <span class="sec-badge">10</span>
+        <span class="sec-title">Agricultural Produce in a Normal Year (Top 5)</span>
+      </div>
+      <div class="card-body p-4">
+        <div class="table-responsive">
+          <table class="table table-bordered table-sm table-hover align-middle">
+            <thead class="table-navy">
+              <tr><th>S.No.</th><th>Crop Name</th><th>Area (Prev. Year, Acres)</th><th>Productivity (Quintals/Acre)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td><input type="text" class="form-control form-control-sm" name="cr1n" placeholder="Crop name"></td><td><input type="number" class="form-control form-control-sm" name="cr1a" min="0" step="0.01" placeholder="0.00"></td><td><input type="number" class="form-control form-control-sm" name="cr1p" min="0" step="0.01" placeholder="0.00"></td></tr>
+              <tr><td>2</td><td><input type="text" class="form-control form-control-sm" name="cr2n" placeholder="Crop name"></td><td><input type="number" class="form-control form-control-sm" name="cr2a" min="0" step="0.01" placeholder="0.00"></td><td><input type="number" class="form-control form-control-sm" name="cr2p" min="0" step="0.01" placeholder="0.00"></td></tr>
+              <tr><td>3</td><td><input type="text" class="form-control form-control-sm" name="cr3n" placeholder="Crop name"></td><td><input type="number" class="form-control form-control-sm" name="cr3a" min="0" step="0.01" placeholder="0.00"></td><td><input type="number" class="form-control form-control-sm" name="cr3p" min="0" step="0.01" placeholder="0.00"></td></tr>
+              <tr><td>4</td><td><input type="text" class="form-control form-control-sm" name="cr4n" placeholder="Crop name"></td><td><input type="number" class="form-control form-control-sm" name="cr4a" min="0" step="0.01" placeholder="0.00"></td><td><input type="number" class="form-control form-control-sm" name="cr4p" min="0" step="0.01" placeholder="0.00"></td></tr>
+              <tr><td>5</td><td><input type="text" class="form-control form-control-sm" name="cr5n" placeholder="Crop name"></td><td><input type="number" class="form-control form-control-sm" name="cr5a" min="0" step="0.01" placeholder="0.00"></td><td><input type="number" class="form-control form-control-sm" name="cr5p" min="0" step="0.01" placeholder="0.00"></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4 rounded-3 overflow-hidden">
+      <div class="sec-head d-flex align-items-center gap-3 px-4 py-3">
+        <span class="sec-badge">11</span>
+        <span class="sec-title">Livestock Numbers</span>
+      </div>
+      <div class="card-body p-4">
+        <div class="row g-3 mb-3">
+          <div class="col-6 col-md-3"><label class="form-label fw-semibold">Cows</label><input type="number" class="form-control" name="cows" min="0" placeholder="0"></div>
+          <div class="col-6 col-md-3"><label class="form-label fw-semibold">Buffalo</label><input type="number" class="form-control" name="buffalo" min="0" placeholder="0"></div>
+          <div class="col-6 col-md-3"><label class="form-label fw-semibold">Goats / Sheep</label><input type="number" class="form-control" name="goats" min="0" placeholder="0"></div>
+          <div class="col-6 col-md-3"><label class="form-label fw-semibold">Calves</label><input type="number" class="form-control" name="calves" min="0" placeholder="0"></div>
+          <div class="col-6 col-md-3"><label class="form-label fw-semibold">Bullocks</label><input type="number" class="form-control" name="bullocks" min="0" placeholder="0"></div>
+          <div class="col-6 col-md-3"><label class="form-label fw-semibold">Poultry / Ducks</label><input type="number" class="form-control" name="poultry" min="0" placeholder="0"></div>
+          <div class="col-12 col-md-6"><label class="form-label fw-semibold">Others (mention)</label><input type="text" class="form-control" name="lstkOther" placeholder="Specify"></div>
+        </div>
+        <hr>
+        <div class="row g-3">
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Shelter for Livestock</label>
+            <div class="d-flex gap-2 mt-1">
+              <div class="form-check pill-check"><input class="form-check-input" type="radio" name="shelter" id="sh1" value="Pucca"><label class="form-check-label" for="sh1">Pucca</label></div>
+              <div class="form-check pill-check"><input class="form-check-input" type="radio" name="shelter" id="sh2" value="Kutcha"><label class="form-check-label" for="sh2">Kutcha</label></div>
+              <div class="form-check pill-check"><input class="form-check-input" type="radio" name="shelter" id="sh3" value="Open"><label class="form-check-label" for="sh3">Open</label></div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Avg. Daily Milk Production (Litres)</label>
+            <input type="number" class="form-control" name="milkProd" min="0" step="0.1" placeholder="0.0">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Animal Waste / Cow Dung (Kg/day)</label>
+            <input type="number" class="form-control" name="cowDung" min="0" placeholder="0">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4 rounded-3 overflow-hidden">
+      <div class="sec-head d-flex align-items-center gap-3 px-4 py-3">
+        <span class="sec-badge">12</span>
+        <span class="sec-title">Major Problems in Village (Top 3)</span>
+      </div>
+      <div class="card-body p-4">
+        <div class="table-responsive">
+          <table class="table table-bordered table-sm align-middle">
+            <thead class="table-navy">
+              <tr><th style="width:40px">S.No.</th><th>Problem</th><th>Possible Suggestions by Villagers</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="text-center">1</td><td><textarea class="form-control form-control-sm" name="prob1" rows="2" placeholder="Describe problem..."></textarea></td><td><textarea class="form-control form-control-sm" name="sug1" rows="2" placeholder="Suggestion..."></textarea></td></tr>
+              <tr><td class="text-center">2</td><td><textarea class="form-control form-control-sm" name="prob2" rows="2" placeholder="Describe problem..."></textarea></td><td><textarea class="form-control form-control-sm" name="sug2" rows="2" placeholder="Suggestion..."></textarea></td></tr>
+              <tr><td class="text-center">3</td><td><textarea class="form-control form-control-sm" name="prob3" rows="2" placeholder="Describe problem..."></textarea></td><td><textarea class="form-control form-control-sm" name="sug3" rows="2" placeholder="Suggestion..."></textarea></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4 rounded-3 overflow-hidden">
+      <div class="card-body p-4">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Schedule Filled By (Name) <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" id="filledBy" name="filledBy" placeholder="Surveyor's name" required>
+            <div class="invalid-feedback">Name is required.</div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Date of Survey <span class="text-danger">*</span></label>
+            <input type="date" class="form-control" id="surveyDate" name="surveyDate" required>
+            <div class="invalid-feedback">Survey date is required.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-center gap-3 pb-4 flex-wrap">
+      <button type="submit" class="btn btn-submit px-5 py-2">Submit Survey</button>
+      <button type="button" class="btn btn-outline-secondary px-4 py-2 rounded-pill fw-semibold" onclick="resetForm()">Reset Form</button>
+    </div>
+
+  </form>
+</div>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div id="liveToast" class="toast align-items-center border-0 text-white" role="alert">
+    <div class="d-flex">
+      <div class="toast-body fw-semibold" id="toastMsg"></div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

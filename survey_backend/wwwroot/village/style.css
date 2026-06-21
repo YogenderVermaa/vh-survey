@@ -1,0 +1,205 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Serif:wght@700&display=swap');
+
+body {
+  font-family: 'Noto Sans', sans-serif;
+  background-color: #EDF3EF;
+  font-size: 14px;
+}
+
+.site-header {
+  background: linear-gradient(160deg, #1B2A4A 0%, #2D4472 100%);
+}
+
+.tricolor-bar {
+  height: 5px;
+  background: linear-gradient(90deg, #FF6B00 33.33%, #ffffff 33.33%, #ffffff 66.66%, #138808 66.66%);
+}
+
+.logo-circle {
+  width: 64px;
+  height: 64px;
+  background: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+  font-size: 28px;
+}
+
+.logo-circle img {
+  width: 88%;
+  height: 88%;
+  object-fit: contain;
+}
+
+.brand-hindi {
+  font-family: 'Noto Serif', serif;
+  font-size: clamp(18px, 3.5vw, 27px);
+  font-weight: 700;
+  color: #FFB36B;
+  line-height: 1.2;
+}
+
+.brand-eng {
+  font-size: clamp(13px, 2.5vw, 19px);
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 1.5px;
+}
+
+.brand-tag {
+  font-size: clamp(9px, 1.2vw, 11px);
+  color: #9CA3AF;
+}
+
+.header-banner {
+  background-color: #138808;
+  padding: 10px 16px;
+  margin-top: 14px;
+}
+
+.header-banner h1 {
+  font-family: 'Noto Serif', serif;
+  font-size: clamp(15px, 2.5vw, 20px);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.progress-gradient {
+  background: linear-gradient(90deg, #138808, #FF6B00);
+}
+
+.sec-head {
+  background: linear-gradient(90deg, #1B2A4A, #2D4472);
+}
+
+.sec-badge {
+  width: 28px;
+  height: 28px;
+  background: #138808;
+  color: #fff;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.sec-title {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.table-navy th {
+  background-color: #1B2A4A;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  border-color: #2D4472;
+}
+
+.alert-green {
+  background-color: #E8F5E9;
+  border-left: 4px solid #138808;
+  border-radius: 0 6px 6px 0;
+  color: #374151;
+  line-height: 1.7;
+  padding: 10px 14px;
+  border-top: none;
+  border-right: none;
+  border-bottom: none;
+}
+
+.subsec-divider {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1B2A4A;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #E8F5E9;
+}
+
+.form-control,
+.form-select {
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 13px;
+  border-color: #D1D5DB;
+  border-radius: 5px;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #138808;
+  box-shadow: 0 0 0 3px rgba(19,136,8,0.12);
+}
+
+.form-control.is-invalid,
+.form-select.is-invalid {
+  border-color: #DC2626;
+  background-color: #FEF2F2;
+}
+
+.form-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1B2A4A;
+  margin-bottom: 4px;
+}
+
+.btn-submit {
+  background: linear-gradient(135deg, #138808, #0D6B06);
+  color: #ffffff;
+  border: none;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: 'Noto Sans', sans-serif;
+  box-shadow: 0 4px 16px rgba(19,136,8,0.38);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 22px rgba(19,136,8,0.5);
+  color: #fff;
+}
+
+tbody tr:hover {
+  background-color: #E8F5E9 !important;
+}
+
+td.amenity-name {
+  font-weight: 500;
+  color: #1B2A4A;
+  font-size: 12.5px;
+}
+
+.card {
+  border-radius: 10px !important;
+}
+
+@media (max-width: 576px) {
+  .logo-circle {
+    width: 48px;
+    height: 48px;
+  }
+
+  .header-brand {
+    gap: 12px !important;
+  }
+
+  .card-body,
+  .sec-body {
+    padding: 14px !important;
+  }
+
+  .sec-head .ms-auto {
+    display: none !important;
+  }
+}
